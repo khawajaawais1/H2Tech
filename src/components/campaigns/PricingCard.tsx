@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import type { PricingTier } from "@/src/data/campaigns";
 import { designGalleries } from "@/src/data/designGalleries";
 import CountUp from "./CountUp";
-import { BLACK_WEEK_DISCOUNT, useBlackWeekActive } from "./BlackWeekBanner";
+import { SALE_DISCOUNT, useSaleActive } from "./sale";
 
 const CheckIcon = () => (
   <svg
@@ -71,9 +71,9 @@ const PricingCard = ({
   const priceValue = tier.priceFrom ? Number(tier.priceFrom.replace(/[^\d]/g, "")) : 0;
   const priceToValue = tier.priceTo ? Number(tier.priceTo.replace(/[^\d]/g, "")) : 0;
   const priceOpenEnded = tier.priceFrom?.endsWith("+") ?? false;
-  const blackWeekActive = useBlackWeekActive();
-  const onSale = blackWeekActive && !tier.noDiscount;
-  const discounted = (value: number) => Math.round(value * (1 - BLACK_WEEK_DISCOUNT));
+  const saleActive = useSaleActive();
+  const onSale = saleActive && !tier.noDiscount;
+  const discounted = (value: number) => Math.round(value * (1 - SALE_DISCOUNT));
   const regularPrice = `€${priceValue}${priceToValue ? `–${priceToValue}` : ""}${priceOpenEnded ? "+" : ""}`;
   const contactMessage = [
     `Hi Happy2Tech, I'm interested in the ${t(`${prefix}_name`)} plan under ${t(`${categoryId}_heading`)}.`,
@@ -350,7 +350,7 @@ const PricingCard = ({
                   {regularPrice}
                 </s>
                 <span className="rounded-md bg-[#C11212] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
-                  -{Math.round(BLACK_WEEK_DISCOUNT * 100)}%
+                  -{Math.round(SALE_DISCOUNT * 100)}%
                 </span>
               </span>
             )}
@@ -377,14 +377,17 @@ const PricingCard = ({
       </div>
 
       {onSale && (
-        <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#C11212]/20 bg-gradient-to-r from-[#050A30] to-[#1A2266] px-3 py-2 text-white">
-          <span className="shrink-0 rounded-md bg-[#C11212] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide">
-            {t("common_blackWeekBadge")}
+        <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-[#F5C451]/40 bg-gradient-to-r from-[#050A30] to-[#1A2266] px-3 py-2 text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-[#F5C451]/60 bg-[#C11212] px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide">
+            <svg viewBox="0 0 24 24" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" aria-hidden="true">
+              <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7" />
+            </svg>
+            {t("common_saleBadge")}
           </span>
           <span className="min-w-0 text-[12.5px] font-semibold">
-            {priceValue ? t("common_blackWeekSale") : t("common_blackWeekQuote")}
+            {priceValue ? t("common_salePrice") : t("common_saleQuote")}
           </span>
-          <span className="ml-auto shrink-0 text-[10.5px] text-white/55">{t("common_blackWeekUntil")}</span>
+          <span className="ml-auto shrink-0 text-[10.5px] text-[#F5C451]/80">{t("common_saleUntil")}</span>
         </div>
       )}
 

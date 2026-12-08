@@ -3,7 +3,7 @@ export type JobOpening = {
 };
 
 export const jobOpenings: JobOpening[] = [
-  { id: "marketingIntern" },
-  { id: "businessDevelopmentIntern" },
-  { id: "humanResourcesIntern" },
+  { id: "marketingFreelancer" },
+  { id: "businessDevelopmentFreelancer" },
+  { id: "humanResourcesFreelancer" },
 ];

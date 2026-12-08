@@ -27,10 +27,10 @@ const HomeIcon = () => (
   </svg>
 );
 
-const GradCapIcon = () => (
+const ClockIcon = () => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} className="h-3.5 w-3.5 shrink-0">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M2 8l10-5 10 5-10 5-10-5z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+    <circle cx="12" cy="12" r="9" />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M12 7v5l3 2" />
   </svg>
 );
 
@@ -76,7 +76,7 @@ const JobOpenings = () => {
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#C11212]">
-                    {t("tagInternship")}
+                    {t("tagFreelance")}
                   </span>
                   <span className="rounded-full border border-amber-300/60 bg-amber-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-amber-700">
                     {t("tagFulltime")}
@@ -92,8 +92,8 @@ const JobOpenings = () => {
                     {t("tagLocation")}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-[#F7F8FB] px-2.5 py-1 text-[11px] font-semibold text-[#0D1235]/70">
-                    <GradCapIcon />
-                    {t("tagStudent")}
+                    <ClockIcon />
+                    {t("tagFlexible")}
                   </span>
                 </div>
 

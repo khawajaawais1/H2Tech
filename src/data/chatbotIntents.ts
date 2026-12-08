@@ -208,8 +208,8 @@ export const chatIntents: ChatIntent[] = [
     id: "careers",
     label: { en: "Jobs at Happy2Tech", fi: "Työpaikat" },
     keywords: {
-      en: ["job", "jobs", "career", "hiring", "vacanc", "intern", "work for you", "apply", "position", "recruit"],
-      fi: ["työpaik", "ura", "rekry", "harjoittel", "hae", "haku", "avoin", "työnhak"],
+      en: ["job", "jobs", "career", "hiring", "vacanc", "intern", "freelanc", "work for you", "apply", "position", "recruit"],
+      fi: ["työpaik", "ura", "rekry", "harjoittel", "freelanc", "hae", "haku", "avoin", "työnhak"],
     },
     reply: {
       en: "We're always happy to meet talented people! Check our open positions, or send an open application from the Careers page.",

@@ -9,7 +9,7 @@ import OpenApplicationCta from "@/src/components/careers/OpenApplicationCta";
 export const metadata: Metadata = {
   title: "Careers | Happy2Tech (H2Tech)",
   description:
-    "Join Happy2Tech. Explore open internships and roles in marketing, business development, and HR, or send an open application.",
+    "Join Happy2Tech. Explore open freelance roles in marketing, business development, and HR, or send an open application.",
   alternates: {
     canonical: "/careers",
   },
